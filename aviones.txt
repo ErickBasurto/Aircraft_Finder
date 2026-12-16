@@ -1,91 +1,91 @@
-Aermacchi M-346,2,2950,21.0,Militar,Reactivo,8200,Delta,Servicio
-Airbus A310,280,9000,85.0,Comercial,Turbofan,9000,Fija,Descontinuado
-Airbus A320,150,6100,98.5,Comercial,Turbofan,5500,Fija,Servicio
-Airbus A350,300,15000,317.0,Comercial,Turbofan,10000,Fija,Servicio
-Alenia C-27J Spartan,68,5900,30.0,Militar,Helice,8700,Fija,Servicio
-Antonov An-124,88,4800,70.0,Militar,Turbofan,22000,Fija,Servicio
-Antonov An-225 Mriya,6,15400,285.0,Militar,Turbofan,30000,Fija,Descontinuado
-ATR 72,74,1500,26.0,Comercial,Helice,2100,Fija,Servicio
-BAC One-Eleven,89,3400,32.0,Comercial,Turbofan,3900,Fija,Descontinuado
-Beechcraft King Air 350i,11,3300,7.8,Privado,Helice,2800,Fija,Servicio
-Beechcraft Starship,6,2500,5.5,Privado,Helice,2500,Tandem,Descontinuado
-Beriev Be-200,64,3100,42.0,Militar,Turbofan,7200,Fija,Servicio
-Blohm & Voss BV 141,3,1200,12.0,Militar,Helice,1500,Asimetrica,Descontinuado
-Boeing 707,189,9200,69.0,Comercial,Turbofan,7800,Fija,Descontinuado
-Boeing 727,189,4000,70.0,Comercial,Turbofan,7300,Fija,Descontinuado
-Boeing 737,180,5600,110.2,Comercial,Turbofan,5800,Fija,Servicio
-Boeing 747,410,13800,350.0,Comercial,Turbofan,12000,Fija,Servicio
-Boeing 787,242,14100,292.5,Comercial,Turbofan,9800,Fija,Servicio
-Boeing B-52 Stratofortress,5,14100,84.0,Militar,Turbofan,20000,Fija,Servicio
-Boeing X-45,0,1200,11.5,Militar,Reactivo,10000,Fija,Descontinuado
-Boeing X-47B,0,3900,15.4,Militar,Reactivo,12000,Fija,Servicio
-Bombardier CRJ700,78,2200,41.0,Comercial,Turbofan,4200,Fija,Servicio
-Bombardier Global 7500,19,14260,75.0,Privado,Reactivo,7800,Fija,Servicio
-Canadair CL-415,6,2500,20.0,Militar,Helice,4800,Fija,Servicio
-Cessna 152,2,768,0.5,Privado,Helice,400,Tandem,Servicio
-Cessna 172 Skyhawk,4,1280,1.0,Privado,Helice,600,Fija,Servicio
-Cessna 208 Caravan,9,1200,2.5,Privado,Helice,1400,Fija,Servicio
-Cessna Citation X,12,6100,23.5,Privado,Reactivo,7200,Fija,Servicio
-Chengdu J-10,1,2940,41.0,Militar,Reactivo,14000,Delta,Servicio
-Chengdu J-20,1,5500,110.0,Militar,Reactivo,20000,Delta,Servicio
-Cirrus Vision Jet,5,1950,2.8,Privado,Reactivo,1600,Fija,Servicio
-Concorde,100,7250,200.0,Comercial,Reactivo,25000,Delta,Descontinuado
-Convair B-36 Peacemaker,15,16000,172.0,Militar,Helice,29000,Fija,Descontinuado
-Convair CV-580,50,3000,30.0,Comercial,Helice,3100,Fija,Descontinuado
-Dassault Falcon 2000LXS,10,7400,34.0,Privado,Reactivo,6000,Fija,Servicio
-Dassault Falcon 8X,14,11945,58.0,Privado,Reactivo,6900,Fija,Servicio
-De Havilland Dash 8,78,2000,27.5,Comercial,Helice,2300,Fija,Servicio
-Douglas DC-3,32,2400,10.0,Comercial,Helice,1800,Fija,Descontinuado
-Douglas DC-8,189,8500,73.0,Comercial,Turbofan,7700,Fija,Descontinuado
-Douglas SBD Dauntless,2,1800,6.5,Militar,Helice,1100,Fija,Descontinuado
-Embraer E190,100,4500,54.3,Comercial,Turbofan,4900,Fija,Servicio
-Embraer E195,132,4300,58.0,Comercial,Turbofan,5100,Fija,Servicio
-Embraer EMB 314 Super Tucano,2,1330,9.8,Militar,Helice,4000,Fija,Servicio
-Embraer Phenom 300,9,3700,9.5,Privado,Reactivo,3500,Fija,Servicio
-Eurofighter Typhoon,1,3790,98.0,Militar,Reactivo,18000,Delta,Servicio
-F/A-18 Hornet,1,2346,29.0,Militar,Reactivo,17000,Variable,Servicio
-F-117 Nighthawk,1,1720,111.2,Militar,Reactivo,24000,Delta,Descontinuado
-F-15 Eagle,1,3900,29.0,Militar,Reactivo,17000,Delta,Servicio
-F-16 Fighting Falcon,1,4220,18.8,Militar,Reactivo,15000,Delta,Servicio
-F-22 Raptor,1,2963,150.0,Militar,Reactivo,23000,Delta,Servicio
-F-35 Lightning II,1,2200,89.2,Militar,Reactivo,21000,Delta,Servicio
-Fairchild Republic A-10 Thunderbolt II,1,2580,18.0,Militar,Turbofan,14500,Fija,Servicio
-Fokker 100,97,3000,39.0,Comercial,Turbofan,4100,Fija,Descontinuado
-Grumman F-14 Tomcat,2,3000,38.0,Militar,Reactivo,19000,Variable,Descontinuado
-Gulfstream G280,10,6667,24.5,Privado,Reactivo,5600,Fija,Servicio
-Gulfstream G650,18,12964,65.0,Privado,Reactivo,7500,Fija,Servicio
-Heinkel He 162,1,975,2.5,Militar,Reactivo,7500,Fija,Descontinuado
-HondaJet HA-420,6,2185,5.3,Privado,Reactivo,3000,Fija,Servicio
-Ilyushin Il-96,262,11000,95.0,Comercial,Turbofan,9100,Fija,Servicio
-KC-135 Stratotanker,4,24100,39.6,Militar,Turbofan,13000,Fija,Servicio
-Learjet 75 Liberty,9,3890,13.0,Privado,Reactivo,3600,Fija,Servicio
-Lockheed C-130 Hercules,92,3800,30.1,Militar,Helice,10000,Fija,Servicio
-Lockheed L-1011 TriStar,256,9700,89.5,Comercial,Turbofan,8500,Fija,Descontinuado
-Lockheed SR-71 Blackbird,2,5400,150.0,Militar,Reactivo,40000,Delta,Descontinuado
-Lockheed U-2,1,10300,40.0,Militar,Reactivo,16000,Fija,Servicio
-McDonnell Douglas DC-10,270,10400,92.0,Comercial,Turbofan,8700,Fija,Descontinuado
-McDonnell Douglas MD-80,172,4600,70.0,Comercial,Turbofan,7100,Fija,Descontinuado
-Mikoyan MiG-29,1,2100,22.0,Militar,Reactivo,15000,Delta,Servicio
-Mikoyan MiG-31,2,3000,33.0,Militar,Reactivo,16000,Delta,Servicio
-Mikoyan MiG-35,1,3100,45.0,Militar,Reactivo,15500,Delta,Servicio
-MQ-9 Reaper,0,1850,16.9,Militar,Helice,9500,Fija,Servicio
-North American P-51 Mustang,1,1800,4.0,Militar,Helice,8000,Fija,Descontinuado
-Northrop Grumman B-2,2,11100,737.0,Militar,Turbofan,60000,Delta,Servicio
-Northrop YF-23,1,4500,100.0,Militar,Reactivo,21000,Delta,Descontinuado
-Pilatus PC-24,11,3610,10.7,Privado,Reactivo,3400,Fija,Servicio
-Piper PA-28 Cherokee,4,1200,1.1,Privado,Helice,500,Fija,Servicio
-Rockwell B-1 Lancer,4,12000,120.0,Militar,Turbofan,27000,Variable,Servicio
-Rutan Long-EZ,2,2000,0.3,Privado,Helice,900,Tandem,Servicio
-Shenyang J-11,1,3530,30.0,Militar,Reactivo,13000,Delta,Servicio
-Shenyang J-15,1,3000,60.0,Militar,Reactivo,17000,Delta,Servicio
-Shenyang J-16,1,3900,70.0,Militar,Reactivo,18000,Delta,Servicio
-Sukhoi Su-27,1,3530,40.0,Militar,Reactivo,16000,Delta,Servicio
-Sukhoi Su-30,2,3000,50.0,Militar,Reactivo,16500,Delta,Servicio
-Sukhoi Su-34,2,4500,36.0,Militar,Reactivo,15500,Delta,Servicio
-Sukhoi Su-35,1,3600,85.0,Militar,Reactivo,17500,Delta,Servicio
-Sukhoi Su-57,1,3500,110.0,Militar,Reactivo,22000,Delta,Servicio
-Tupolev Tu-154,180,5280,70.0,Comercial,Turbofan,6000,Fija,Descontinuado
-Tupolev Tu-204,210,9300,80.0,Comercial,Turbofan,7400,Fija,Servicio
-Vultee BT-13 Valiant,2,1100,1.4,Militar,Helice,900,Fija,Descontinuado
-XB-70 Valkyrie,4,14000,750.0,Militar,Reactivo,50000,Delta,Descontinuado
-Yak-130,2,2100,15.0,Militar,Reactivo,7500,Delta,Servicio
+Aermacchi M-346,2,2950,21.0,Militar,Reactivo,8200,Delta,Servicio,1059,13716,2015,Italia,Entrenador avanzado bimotor con controles fly-by-wire y avionica digital.
+Airbus A310,280,9000,85.0,Comercial,Turbofan,9000,Fija,Descontinuado,850,12500,1983,Europa,Bimotor de fuselaje ancho disenado para rutas medias y transoceanicas.
+Airbus A320,150,6100,98.5,Comercial,Turbofan,5500,Fija,Servicio,840,12100,1988,Europa,Referente mundial de pasillo unico y pionero en mandos fly-by-wire comerciales.
+Airbus A350,300,15000,317.0,Comercial,Turbofan,10000,Fija,Servicio,903,13100,2015,Europa,Avion de largo alcance construido mayoritariamente en fibra de carbono.
+Alenia C-27J Spartan,68,5900,30.0,Militar,Helice,8700,Fija,Servicio,602,9144,2006,Italia,Transporte tactico bimotor capaz de operar en pistas cortas y no preparadas.
+Antonov An-124,88,4800,70.0,Militar,Turbofan,22000,Fija,Servicio,800,12000,1986,Ucrania,Carguero estrategico pesado con rampa delantera y trasera de carga.
+Antonov An-225 Mriya,6,15400,285.0,Militar,Turbofan,30000,Fija,Descontinuado,800,11000,1988,Ucrania,El avion de carga mas pesado jamas construido con seis motores turbofan.
+ATR 72,74,1500,26.0,Comercial,Helice,2100,Fija,Servicio,510,7620,1989,Francia / Italia,Turbohelice regional de ala alta optimizado para rutas cortas eficientes.
+BAC One-Eleven,89,3400,32.0,Comercial,Turbofan,3900,Fija,Descontinuado,870,10670,1965,Reino Unido,Reactor regional britanico de corto alcance con motores montados en cola.
+Beechcraft King Air 350i,11,3300,7.8,Privado,Helice,2800,Fija,Servicio,578,10668,2009,Estados Unidos,Turbohelice ejecutivo bimotor reconocido por su fiabilidad en pistas cortas.
+Beechcraft Starship,6,2500,5.5,Privado,Helice,2500,Tandem,Descontinuado,620,12500,1989,Estados Unidos,Aeronave ejecutiva vanguardista en compuestos con configuracion canard y helices propulsoras.
+Beriev Be-200,64,3100,42.0,Militar,Turbofan,7200,Fija,Servicio,700,8000,2003,Rusia,Hidroavion reactor anfibio multifuncion especializado en lucha contra incendios.
+Blohm & Voss BV 141,3,1200,12.0,Militar,Helice,1500,Asimetrica,Descontinuado,370,10000,1938,Alemania,Prototipo historico de reconocimiento celebre por su fuselaje radicalmente asimetrico.
+Boeing 707,189,9200,69.0,Comercial,Turbofan,7800,Fija,Descontinuado,965,11900,1958,Estados Unidos,Cuatrimotor que inauguro la era comercial a reaccion transcontinental.
+Boeing 727,189,4000,70.0,Comercial,Turbofan,7300,Fija,Descontinuado,917,11000,1964,Estados Unidos,Trirreactor comercial emblematico disenado para operar en aeropuertos regionales.
+Boeing 737,180,5600,110.2,Comercial,Turbofan,5800,Fija,Servicio,842,12500,1968,Estados Unidos,Familia de reactores comerciales de corto y medio alcance mas producida de la historia.
+Boeing 747,410,13800,350.0,Comercial,Turbofan,12000,Fija,Servicio,933,13700,1970,Estados Unidos,Iconica Reina de los Cielos de fuselaje ancho y doble cubierta parcial.
+Boeing 787,242,14100,292.5,Comercial,Turbofan,9800,Fija,Servicio,903,13100,2011,Estados Unidos,Dreamliner de materiales compuestos con alta eficiencia en combustible.
+Boeing B-52 Stratofortress,5,14100,84.0,Militar,Turbofan,20000,Fija,Servicio,844,15151,1955,Estados Unidos,Bombardero estrategico subsonico de largo alcance con ocho motores.
+Boeing X-45,0,1200,11.5,Militar,Reactivo,10000,Fija,Descontinuado,919,12200,2002,Estados Unidos,Demostrador no tripulado de combate aereo con diseno furtivo sin cola.
+Boeing X-47B,0,3900,15.4,Militar,Reactivo,12000,Fija,Servicio,990,12800,2011,Estados Unidos,Aeronave experimental no tripulada disenada para operar desde portaaviones.
+Bombardier CRJ700,78,2200,41.0,Comercial,Turbofan,4200,Fija,Servicio,829,12496,2001,Canada,Reactor regional bimotor optimizado para conexiones de media densidad.
+Bombardier Global 7500,19,14260,75.0,Privado,Reactivo,7800,Fija,Servicio,955,15545,2018,Canada,Jet ejecutivo de ultra largo alcance con cabina de cuatro zonas.
+Canadair CL-415,6,2500,20.0,Militar,Helice,4800,Fija,Servicio,333,4500,1994,Canada,Hidroavion turbohelice especializado en carga rapida de agua para incendios forestales.
+Cessna 152,2,768,0.5,Privado,Helice,400,Tandem,Servicio,198,4480,1977,Estados Unidos,Biplaza ligero clasico utilizado ampliamente para instruccion inicial de vuelo.
+Cessna 172 Skyhawk,4,1280,1.0,Privado,Helice,600,Fija,Servicio,226,4115,1956,Estados Unidos,El avion ligero civil mas fabricado y popular en escuelas de aviacion.
+Cessna 208 Caravan,9,1200,2.5,Privado,Helice,1400,Fija,Servicio,344,7620,1984,Estados Unidos,Utilitario monomotor turbohelice robusto para carga y misiones remotas.
+Cessna Citation X,12,6100,23.5,Privado,Reactivo,7200,Fija,Servicio,972,15545,1996,Estados Unidos,Uno de los jets ejecutivos civiles mas veloces cercanos a Mach 0.935.
+Chengdu J-10,1,2940,41.0,Militar,Reactivo,14000,Delta,Servicio,1200,18000,2005,China,Caza polivalente agil con configuracion ala delta y planos canard.
+Chengdu J-20,1,5500,110.0,Militar,Reactivo,20000,Delta,Servicio,1400,20000,2017,China,Caza furtivo bimotor de quinta generacion optimizado para superioridad aerea.
+Cirrus Vision Jet,5,1950,2.8,Privado,Reactivo,1600,Fija,Servicio,556,9449,2016,Estados Unidos,Jet personal monomotor con cola en V y paracaidas balistico integral.
+Concorde,100,7250,200.0,Comercial,Reactivo,25000,Delta,Descontinuado,2179,18300,1976,Francia / Reino Unido,Legendario transporte comercial supersonico capaz de cruzar el Atlantico a Mach 2.02.
+Convair B-36 Peacemaker,15,16000,172.0,Militar,Helice,29000,Fija,Descontinuado,672,13300,1948,Estados Unidos,Bombardero intercontinental gigante de posguerra con seis helices propulsoras y reactores auxiliares.
+Convair CV-580,50,3000,30.0,Comercial,Helice,3100,Fija,Descontinuado,550,7620,1960,Estados Unidos,Conversion turbohelice del bimotor Convair Liner para rutas regionales y carga.
+Dassault Falcon 2000LXS,10,7400,34.0,Privado,Reactivo,6000,Fija,Servicio,851,14326,2014,Francia,Jet de negocios bimotor eficiente con acceso a pistas cortas y gran autonomia.
+Dassault Falcon 8X,14,11945,58.0,Privado,Reactivo,6900,Fija,Servicio,900,15545,2016,Francia,Trirreactor ejecutivo de ultra largo alcance derivado de tecnologia aeronautica francesa.
+De Havilland Dash 8,78,2000,27.5,Comercial,Helice,2300,Fija,Servicio,667,7620,1984,Canada,Turbohelice regional versatil con destacado rendimiento en pistas cortas y clima adverso.
+Douglas DC-3,32,2400,10.0,Comercial,Helice,1800,Fija,Descontinuado,333,7070,1936,Estados Unidos,Aeronave historica bimotor que transformo el transporte aereo comercial mundial.
+Douglas DC-8,189,8500,73.0,Comercial,Turbofan,7700,Fija,Descontinuado,880,12800,1959,Estados Unidos,Cuatrimotor de largo recorrido que competia en las primeras rutas transoceanicas a reaccion.
+Douglas SBD Dauntless,2,1800,6.5,Militar,Helice,1100,Fija,Descontinuado,410,7780,1940,Estados Unidos,Bombardero en picado naval estadounidense clave en el teatro del Pacifico.
+Embraer E190,100,4500,54.3,Comercial,Turbofan,4900,Fija,Servicio,829,12500,2005,Brasil,Reactor comercial de fuselaje estrecho ideal para rutas regionales de media capacidad.
+Embraer E195,132,4300,58.0,Comercial,Turbofan,5100,Fija,Servicio,829,12500,2006,Brasil,Version alargada de la familia E-Jet con mayor capacidad de pasajeros.
+Embraer EMB 314 Super Tucano,2,1330,9.8,Militar,Helice,4000,Fija,Servicio,520,10668,2003,Brasil,Turbohelice ligero de ataque tactico y entrenamiento avanzado con avionica moderna.
+Embraer Phenom 300,9,3700,9.5,Privado,Reactivo,3500,Fija,Servicio,839,13716,2009,Brasil,Jet ligero lider en entregas mundiales por su velocidad y operacion por un solo piloto.
+Eurofighter Typhoon,1,3790,98.0,Militar,Reactivo,18000,Delta,Servicio,1350,19812,2003,Europa,Caza bimotor europeo supermaniobrable con configuracion canard-delta.
+F/A-18 Hornet,1,2346,29.0,Militar,Reactivo,17000,Variable,Servicio,1190,15240,1983,Estados Unidos,Caza polivalente embarcado disenado para misiones aire-aire y ataque naval.
+F-117 Nighthawk,1,1720,111.2,Militar,Reactivo,24000,Delta,Descontinuado,993,13716,1983,Estados Unidos,Primer avion operativo disenado completamente bajo tecnologia furtiva de baja observabilidad.
+F-15 Eagle,1,3900,29.0,Militar,Reactivo,17000,Delta,Servicio,1450,19800,1976,Estados Unidos,Caza de superioridad aerea bimotor celebre por su invicto historial en combate.
+F-16 Fighting Falcon,1,4220,18.8,Militar,Reactivo,15000,Delta,Servicio,1350,15240,1978,Estados Unidos,Caza monomotor ligero y altamente maniobrable adoptado por decenas de fuerzas aereas.
+F-22 Raptor,1,2963,150.0,Militar,Reactivo,23000,Delta,Servicio,1963,19812,2005,Estados Unidos,Caza furtivo de quinta generacion con capacidad de supercrucero y empuje vectorial.
+F-35 Lightning II,1,2200,89.2,Militar,Reactivo,21000,Delta,Servicio,1200,15240,2015,Estados Unidos,Caza furtivo polivalente de quinta generacion con avanzada fusion de sensores.
+Fairchild Republic A-10 Thunderbolt II,1,2580,18.0,Militar,Turbofan,14500,Fija,Servicio,560,13700,1977,Estados Unidos,Avion de apoyo aereo cercano blindado con titanio alrededor de su canon rotativo GAU-8.
+Fokker 100,97,3000,39.0,Comercial,Turbofan,4100,Fija,Descontinuado,780,10670,1988,Paises Bajos,Reactor regional holandes de bajo costo operativo con motores traseros y cola en T.
+Grumman F-14 Tomcat,2,3000,38.0,Militar,Reactivo,19000,Variable,Descontinuado,1250,16150,1974,Estados Unidos,Interceptor naval supersonico celebre por sus alas de geometria variable.
+Gulfstream G280,10,6667,24.5,Privado,Reactivo,5600,Fija,Servicio,850,13716,2012,Estados Unidos,Jet ejecutivo de cabina media-grande con sobresaliente rendimiento en ascenso.
+Gulfstream G650,18,12964,65.0,Privado,Reactivo,7500,Fija,Servicio,956,15545,2012,Estados Unidos,Insignia corporativa de gran alcance capaz de volar cerca de Mach 0.925.
+Heinkel He 162,1,975,2.5,Militar,Reactivo,7500,Fija,Descontinuado,790,12000,1945,Alemania,Caza reactor ligero de finales de la Segunda Guerra Mundial construido parcialmente en madera.
+HondaJet HA-420,6,2185,5.3,Privado,Reactivo,3000,Fija,Servicio,782,13106,2015,Japon / Estados Unidos,Jet muy ligero innovador por montar sus motores sobre las alas para reducir ruido y arrastre.
+Ilyushin Il-96,262,11000,95.0,Comercial,Turbofan,9100,Fija,Servicio,870,13100,1992,Rusia,Cuatrimotor de fuselaje ancho de largo alcance equipado con avionica digital rusa.
+KC-135 Stratotanker,4,24100,39.6,Militar,Turbofan,13000,Fija,Servicio,853,15200,1957,Estados Unidos,Cisterna aereo estrategico capaz de reabastecer en vuelo a flotas aliadas durante decadas.
+Learjet 75 Liberty,9,3890,13.0,Privado,Reactivo,3600,Fija,Servicio,861,15545,2020,Estados Unidos,Jet ejecutivo ligero con winglets caracteristicos y elevada velocidad de crucero.
+Lockheed C-130 Hercules,92,3800,30.1,Militar,Helice,10000,Fija,Servicio,540,10058,1956,Estados Unidos,Transporte tactico cuatrimotor reconocido por su enorme versatilidad y longevidad.
+Lockheed L-1011 TriStar,256,9700,89.5,Comercial,Turbofan,8500,Fija,Descontinuado,954,13100,1972,Estados Unidos,Trirreactor de fuselaje ancho avanzado para su epoca con aterrizaje automatico certificado.
+Lockheed SR-71 Blackbird,2,5400,150.0,Militar,Reactivo,40000,Delta,Descontinuado,3540,25900,1966,Estados Unidos,Avion estrategico de reconocimiento mas veloz de la historia con crucero sostenido a Mach 3.2.
+Lockheed U-2,1,10300,40.0,Militar,Reactivo,16000,Fija,Servicio,764,21336,1957,Estados Unidos,Aeronave de reconocimiento de gran altitud con enorme envergadura tipo planeador.
+McDonnell Douglas DC-10,270,10400,92.0,Comercial,Turbofan,8700,Fija,Descontinuado,908,12800,1971,Estados Unidos,Trirreactor intercontinental de fuselaje ancho ampliamente usado en aviacion comercial y carga.
+McDonnell Douglas MD-80,172,4600,70.0,Comercial,Turbofan,7100,Fija,Descontinuado,811,11300,1980,Estados Unidos,Evolucion alargada del DC-9 muy comun en rutas troncales de corto y medio radio.
+Mikoyan MiG-29,1,2100,22.0,Militar,Reactivo,15000,Delta,Servicio,1350,18000,1983,Rusia,Caza tactico bimotor agil disenado para defensa de primera linea.
+Mikoyan MiG-31,2,3000,33.0,Militar,Reactivo,16000,Delta,Servicio,2500,20600,1981,Rusia,Interceptor supersonico de largo alcance con radar de barrido electronico pasivo.
+Mikoyan MiG-35,1,3100,45.0,Militar,Reactivo,15500,Delta,Servicio,1450,17500,2019,Rusia,Caza polivalente de generacion 4++ con radar AESA y avionica modernizada.
+MQ-9 Reaper,0,1850,16.9,Militar,Helice,9500,Fija,Servicio,370,15240,2007,Estados Unidos,Vehiculo aereo no tripulado de gran autonomia para vigilancia y misiones de precision.
+North American P-51 Mustang,1,1800,4.0,Militar,Helice,8000,Fija,Descontinuado,580,12770,1942,Estados Unidos,Caza de escolta de largo alcance iconico por su ala laminar y motor Merlin.
+Northrop Grumman B-2,2,11100,737.0,Militar,Turbofan,60000,Delta,Servicio,900,15240,1997,Estados Unidos,Bombardero estrategico ala volante furtivo capaz de penetrar defensas aereas densas.
+Northrop YF-23,1,4500,100.0,Militar,Reactivo,21000,Delta,Descontinuado,1700,19800,1990,Estados Unidos,Prototipo avanzado de caza furtivo famoso por su configuracion en V y baja firma termica.
+Pilatus PC-24,11,3610,10.7,Privado,Reactivo,3400,Fija,Servicio,815,13716,2018,Suiza,Super Versatile Jet certificado para aterrizar en pistas sin pavimentar.
+Piper PA-28 Cherokee,4,1200,1.1,Privado,Helice,500,Fija,Servicio,230,4359,1961,Estados Unidos,Monomotor de ala baja muy popular en aviacion general y formacion de pilotos.
+Rockwell B-1 Lancer,4,12000,120.0,Militar,Turbofan,27000,Variable,Servicio,1120,18288,1986,Estados Unidos,Bombardero supersonico de geometria variable con gran capacidad de carga util.
+Rutan Long-EZ,2,2000,0.3,Privado,Helice,900,Tandem,Servicio,298,8200,1980,Estados Unidos,Aeronave experimental canard en materiales compuestos disenada por Burt Rutan.
+Shenyang J-11,1,3530,30.0,Militar,Reactivo,13000,Delta,Servicio,1350,19000,1998,China,Caza bimotor pesado de superioridad aerea derivado de la plataforma Flanker.
+Shenyang J-15,1,3000,60.0,Militar,Reactivo,17000,Delta,Servicio,1350,20000,2013,China,Caza embarcado de cubierta con alas plegables y gancho de apontaje.
+Shenyang J-16,1,3900,70.0,Militar,Reactivo,18000,Delta,Servicio,1400,17300,2015,China,Caza bombardero biplaza multifuncion equipado con radar AESA y guerra electronica.
+Sukhoi Su-27,1,3530,40.0,Militar,Reactivo,16000,Delta,Servicio,1350,19000,1985,Rusia,Caza pesado de gran alcance celebre por su excepcional maniobrabilidad post-perdida.
+Sukhoi Su-30,2,3000,50.0,Militar,Reactivo,16500,Delta,Servicio,1350,17300,1996,Rusia,Caza polivalente biplaza disenado para misiones aire-aire y ataque prolongado.
+Sukhoi Su-34,2,4500,36.0,Militar,Reactivo,15500,Delta,Servicio,1300,15000,2014,Rusia,Cazabombardero tactico de cabina lado a lado con nariz caracteristica en pico de pato.
+Sukhoi Su-35,1,3600,85.0,Militar,Reactivo,17500,Delta,Servicio,1400,18000,2014,Rusia,Caza de superioridad aerea de generacion 4++ con toberas vectoriales tridimensionales.
+Sukhoi Su-57,1,3500,110.0,Militar,Reactivo,22000,Delta,Servicio,1700,20000,2020,Rusia,Caza furtivo bimotor de quinta generacion con bodegas internas y supercrucero.
+Tupolev Tu-154,180,5280,70.0,Comercial,Turbofan,6000,Fija,Descontinuado,850,12100,1972,Rusia,Trirreactor comercial robusto disenado para operar desde pistas no ideales.
+Tupolev Tu-204,210,9300,80.0,Comercial,Turbofan,7400,Fija,Servicio,810,12100,1996,Rusia,Bimotor comercial de pasillo unico y fuselaje estrecho de rango medio-largo.
+Vultee BT-13 Valiant,2,1100,1.4,Militar,Helice,900,Fija,Descontinuado,260,6600,1940,Estados Unidos,Entrenador basico estadounidense utilizado masivamente durante la Segunda Guerra Mundial.
+XB-70 Valkyrie,4,14000,750.0,Militar,Reactivo,50000,Delta,Descontinuado,3200,23600,1964,Estados Unidos,Prototipo experimental de bombardero estrategico capaz de sostener vuelo a Mach 3.
+Yak-130,2,2100,15.0,Militar,Reactivo,7500,Delta,Servicio,960,12500,2010,Rusia,Entrenador avanzado subsonico y avion de ataque ligero con avionica configurable.

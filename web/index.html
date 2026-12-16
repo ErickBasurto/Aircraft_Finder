@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aircraft Finder — Centro de Análisis Aeronáutico</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+            <path d="M18 5L20.8 14.2L30 17L30 19.6L20.8 18.4L20.4 25.5L24.5 28.2V30.4L18 28.8L11.5 30.4V28.2L15.6 25.5L15.2 18.4L6 19.6V17L15.2 14.2L18 5Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <span class="brand-title">Aircraft Finder</span>
+            <span class="version-badge" id="app-version-badge">v2.0.0</span>
+          </div>
+          <span class="brand-subtitle">Sistema de Inteligencia y Telemetría Aeronáutica</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Vistas principales">
+        <button class="nav-tab active" data-view="explore">Explorar Flota</button>
+        <button class="nav-tab" data-view="compare">
+          Comparador
+          <span class="nav-pill" id="compare-count-pill">0</span>
+        </button>
+        <button class="nav-tab" data-view="analytics">Analítica y Gráficas</button>
+        <button class="nav-tab" data-view="database">Base de Datos</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="unit-switch" role="group" aria-label="Sistema de unidades">
+          <button class="unit-btn active" data-unit="metric" title="Unidades métricas (km, km/h, m)">Métrico</button>
+          <button class="unit-btn" data-unit="aero" title="Unidades aeronáuticas (NM, kt/Mach, ft/FL)">Aeronáutico</button>
+        </div>
+        <button class="btn btn-ghost" id="btn-reload-db" title="Recargar aviones.txt desde disco">
+          ↻ Recargar
+        </button>
+        <button class="btn btn-primary" id="btn-new-aircraft">
+          + Nueva Aeronave
+        </button>
+        <button class="btn btn-danger-ghost" id="btn-shutdown-app" title="Detener servidor local">
+          ⏻ Cerrar App
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- VISTA 1: EXPLORAR FLOTA -->
+      <section id="view-explore" class="view active">
+        <div class="kpi-strip" id="explore-kpis"></div>
+
+        <div class="explore-layout">
+          <aside class="filters-panel">
+            <div class="filters-header">
+              <h2>Filtros de Misión</h2>
+              <button class="link-btn" id="btn-reset-filters">Limpiar todo</button>
+            </div>
+
+            <div class="filter-block">
+              <label for="search-input">Búsqueda instantánea <kbd>/</kbd></label>
+              <input id="search-input" type="search" placeholder="Nombre, país, notas o categoría..." autocomplete="off" />
+            </div>
+
+            <div class="filter-block">
+              <span class="filter-label">Accesos rápidos</span>
+              <div class="preset-chips" id="preset-chips">
+                <button class="chip" data-preset="drones">Drones (0 pax)</button>
+                <button class="chip" data-preset="supersonic">Supersónicos</button>
+                <button class="chip" data-preset="longrange">Largo alcance (&ge;10k km)</button>
+                <button class="chip" data-preset="budget">Bajo costo/h (&le;$3,000)</button>
+              </div>
+            </div>
+
+            <div class="filter-block">
+              <span class="filter-label">Tipo de aeronave</span>
+              <div class="segmented-group" id="filter-tipo"></div>
+            </div>
+
+            <div class="filter-block">
+              <span class="filter-label">Propulsión / Motor</span>
+              <div class="segmented-group" id="filter-motor"></div>
+            </div>
+
+            <div class="filter-block">
+              <span class="filter-label">Configuración alar</span>
+              <div class="segmented-group" id="filter-ala"></div>
+            </div>
+
+            <div class="filter-block">
+              <span class="filter-label">Estado operativo</span>
+              <div class="segmented-group" id="filter-categoria"></div>
+            </div>
+
+            <div class="filter-warning hidden" id="combo-warning"></div>
+
+            <div class="filter-grid-2">
+              <div class="filter-block">
+                <label for="min-capacidad">Capacidad mín.</label>
+                <input id="min-capacidad" type="number" min="0" placeholder="0" />
+              </div>
+              <div class="filter-block">
+                <label for="min-alcance">Alcance mín. (km)</label>
+                <input id="min-alcance" type="number" min="0" placeholder="0" />
+              </div>
+              <div class="filter-block">
+                <label for="max-precio">Precio máx. (M USD)</label>
+                <input id="max-precio" type="number" min="0" step="0.5" placeholder="Sin límite" />
+              </div>
+              <div class="filter-block">
+                <label for="max-hora">Hora máx. (USD)</label>
+                <input id="max-hora" type="number" min="0" step="100" placeholder="Sin límite" />
+              </div>
+              <div class="filter-block">
+                <label for="min-velocidad">Crucero mín. (km/h)</label>
+                <input id="min-velocidad" type="number" min="0" step="10" placeholder="0" />
+              </div>
+              <div class="filter-block">
+                <label for="min-techo">Techo mín. (m)</label>
+                <input id="min-techo" type="number" min="0" step="500" placeholder="0" />
+              </div>
+            </div>
+          </aside>
+
+          <div class="results-column">
+            <div class="results-toolbar">
+              <div class="results-summary" id="results-summary">Cargando flota...</div>
+              <div class="toolbar-controls">
+                <label class="inline-select">
+                  <span>Ordenar por</span>
+                  <select id="sort-select">
+                    <option value="nombre-asc">Nombre (A → Z)</option>
+                    <option value="alcance-desc">Alcance (Mayor a menor)</option>
+                    <option value="alcance-asc">Alcance (Menor a mayor)</option>
+                    <option value="velocidad-desc">Velocidad crucero (Mayor a menor)</option>
+                    <option value="techo-desc">Techo de vuelo (Mayor a menor)</option>
+                    <option value="capacidad-desc">Capacidad (Mayor a menor)</option>
+                    <option value="precio-asc">Precio (Menor a mayor)</option>
+                    <option value="precio-desc">Precio (Mayor a menor)</option>
+                    <option value="hora-asc">Costo/hora (Menor a mayor)</option>
+                    <option value="hora-desc">Costo/hora (Mayor a menor)</option>
+                    <option value="anio-desc">Año (Más reciente)</option>
+                  </select>
+                </label>
+
+                <div class="view-mode-toggle">
+                  <button class="mode-btn active" data-mode="grid" title="Vista de tarjetas">Tarjetas</button>
+                  <button class="mode-btn" data-mode="table" title="Vista de tabla">Tabla</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="aircraft-results" class="aircraft-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 2: COMPARADOR LADO A LADO -->
+      <section id="view-compare" class="view">
+        <div class="panel-card compare-header-card">
+          <div>
+            <h2>Comparador Lado a Lado</h2>
+            <p class="muted">Selecciona hasta 4 aeronaves para contrastar su perfil operativo, eficiencia y desempeño.</p>
+          </div>
+          <div class="compare-presets">
+            <span class="filter-label">Duelos rápidos:</span>
+            <button class="chip" data-duel="airliners">Airliners</button>
+            <button class="chip" data-duel="fighters">Cazas 5ª Gen</button>
+            <button class="chip" data-duel="supersonic">Supersónicos</button>
+            <button class="chip" data-duel="bizjets">Jets Ejecutivos</button>
+            <button class="btn btn-ghost" id="btn-clear-compare">Limpiar</button>
+          </div>
+        </div>
+
+        <div class="panel-card compare-picker-card">
+          <div class="compare-slots" id="compare-slots"></div>
+          <div class="compare-add-row">
+            <select id="compare-add-select"></select>
+            <button class="btn btn-primary" id="btn-add-compare-slot">Agregar al comparador</button>
+          </div>
+        </div>
+
+        <div id="compare-content" class="compare-content"></div>
+      </section>
+
+      <!-- VISTA 3: ANALÍTICA Y GRÁFICAS -->
+      <section id="view-analytics" class="view">
+        <div class="panel-card analytics-toolbar">
+          <div>
+            <h2>Analítica Comparativa de Flota</h2>
+            <p class="muted">Visualiza rankings, correlaciones de desempeño y distribución estructural de la base de datos.</p>
+          </div>
+          <div class="analytics-scope">
+            <button class="unit-btn active" data-scope="all">Toda la flota</button>
+            <button class="unit-btn" data-scope="filtered">Solo resultados filtrados</button>
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="panel-card chart-card">
+            <div class="chart-header">
+              <h3>Ranking por Parámetro</h3>
+              <div class="chart-controls">
+                <select id="ranking-metric">
+                  <option value="alcance">Alcance máximo</option>
+                  <option value="velocidadCrucero">Velocidad de crucero</option>
+                  <option value="techoVuelo">Techo de vuelo</option>
+                  <option value="capacidad">Capacidad de pasajeros</option>
+                  <option value="precio">Precio de adquisición (M USD)</option>
+                  <option value="precioHora">Costo operativo por hora (USD)</option>
+                  <option value="costoPorPaxHora">Costo por pasajero-hora</option>
+                </select>
+                <select id="ranking-limit">
+                  <option value="10">Top 10</option>
+                  <option value="15">Top 15</option>
+                  <option value="25">Top 25</option>
+                </select>
+              </div>
+            </div>
+            <div id="ranking-chart" class="chart-canvas"></div>
+          </div>
+
+          <div class="panel-card chart-card">
+            <div class="chart-header">
+              <h3>Correlación 2D (Dispersión)</h3>
+              <div class="chart-controls">
+                <label class="inline-select">
+                  <span>X</span>
+                  <select id="scatter-x">
+                    <option value="alcance" selected>Alcance</option>
+                    <option value="capacidad">Capacidad</option>
+                    <option value="precio">Precio (M USD)</option>
+                    <option value="precioHora">Costo/Hora</option>
+                    <option value="anio">Año</option>
+                  </select>
+                </label>
+                <label class="inline-select">
+                  <span>Y</span>
+                  <select id="scatter-y">
+                    <option value="velocidadCrucero" selected>Velocidad crucero</option>
+                    <option value="techoVuelo">Techo de vuelo</option>
+                    <option value="alcance">Alcance</option>
+                    <option value="precioHora">Costo/Hora</option>
+                    <option value="precio">Precio (M USD)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div id="scatter-chart" class="chart-canvas"></div>
+          </div>
+        </div>
+
+        <div class="distribution-grid" id="distribution-charts"></div>
+      </section>
+
+      <!-- VISTA 4: BASE DE DATOS (aviones.txt) -->
+      <section id="view-database" class="view">
+        <div class="panel-card db-header-card">
+          <div>
+            <h2>Gestor de Base de Datos (<code>aviones.txt</code>)</h2>
+            <p class="muted" id="db-path-label">Archivo externo editable en la raíz del proyecto</p>
+          </div>
+          <div class="db-actions">
+            <button class="btn btn-ghost" id="btn-export-csv">Exportar CSV filtrado</button>
+            <button class="btn btn-ghost" id="btn-refresh-raw">↻ Leer archivo</button>
+            <button class="btn btn-primary" id="btn-db-new">+ Agregar aeronave</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="db-table-toolbar">
+            <input id="db-search" type="search" placeholder="Filtrar registros en la base de datos..." />
+            <span class="muted" id="db-count-label"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="db-table">
+              <thead>
+                <tr>
+                  <th>Aeronave</th>
+                  <th>Tipo</th>
+                  <th>Motor</th>
+                  <th>Ala</th>
+                  <th>Estado</th>
+                  <th class="num">Pax</th>
+                  <th class="num">Alcance</th>
+                  <th class="num">Crucero</th>
+                  <th class="num">Techo</th>
+                  <th class="num">Precio</th>
+                  <th class="num">Hora</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="db-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-card raw-card">
+          <div class="chart-header">
+            <div>
+              <h3>Vista previa directa de <code>aviones.txt</code></h3>
+              <p class="muted">Compatible con 9 columnas clásicas (v1) y 14 columnas extendidas (v2).</p>
+            </div>
+          </div>
+          <pre id="raw-preview" class="raw-preview"></pre>
+        </div>
+      </section>
+    </main>
+
+    <!-- BARRA FLOTANTE DE COMPARACIÓN -->
+    <div id="compare-dock" class="compare-dock hidden">
+      <div class="compare-dock-info">
+        <strong>Comparador activo:</strong>
+        <div id="compare-dock-chips" class="dock-chips"></div>
+      </div>
+      <div class="compare-dock-actions">
+        <button class="btn btn-ghost" id="btn-dock-clear">Limpiar</button>
+        <button class="btn btn-primary" id="btn-dock-open">Abrir comparador →</button>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <div>
+        <strong>Aircraft Finder</strong> <span id="footer-version">v2.0.0</span> · Base externa <code>aviones.txt</code>
+      </div>
+      <div class="footer-credits">
+        Autor: <strong>Erick Basurto Valdivieso</strong> (Coautor v1: Pablo Torres) · Construido con <strong>Google Antigravity (v2.10.0)</strong> impulsado por <strong>Gemini 4 Neon</strong>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL FICHA TÉCNICA DETALLADA -->
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-backdrop" data-close-modal="detail-modal"></div>
+    <div class="modal-panel modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="detail-eyebrow">FICHA TÉCNICA</span>
+          <h2 id="detail-title">Aeronave</h2>
+        </div>
+        <button class="icon-close" data-close-modal="detail-modal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="detail-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL CREAR / EDITAR AERONAVE -->
+  <div id="editor-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+    <div class="modal-backdrop" data-close-modal="editor-modal"></div>
+    <div class="modal-panel modal-md">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">REGISTRO EN AVIONES.TXT</span>
+          <h2 id="editor-title">Nueva Aeronave</h2>
+        </div>
+        <button class="icon-close" data-close-modal="editor-modal" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="aircraft-form" class="modal-body form-grid">
+        <input type="hidden" id="form-id" />
+        <div class="form-field span-2">
+          <label for="form-nombre">Nombre de la aeronave *</label>
+          <input id="form-nombre" type="text" required placeholder="Ej. Airbus A350-1000" />
+        </div>
+
+        <div class="form-field">
+          <label for="form-tipo">Tipo *</label>
+          <select id="form-tipo" required>
+            <option value="Comercial">Comercial</option>
+            <option value="Privado">Privado</option>
+            <option value="Militar">Militar</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="form-motor">Motor *</label>
+          <select id="form-motor" required>
+            <option value="Turbofan">Turbofan</option>
+            <option value="Reactivo">Reactivo</option>
+            <option value="Helice">Helice</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="form-ala">Tipo de ala *</label>
+          <select id="form-ala" required>
+            <option value="Fija">Fija</option>
+            <option value="Delta">Delta</option>
+            <option value="Variable">Variable</option>
+            <option value="Tandem">Tandem</option>
+            <option value="Asimetrica">Asimetrica</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="form-categoria">Estado *</label>
+          <select id="form-categoria" required>
+            <option value="Servicio">Servicio</option>
+            <option value="Descontinuado">Descontinuado</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="form-capacidad">Capacidad (pasajeros, 0 = dron) *</label>
+          <input id="form-capacidad" type="number" min="0" required />
+        </div>
+        <div class="form-field">
+          <label for="form-alcance">Alcance (km) *</label>
+          <input id="form-alcance" type="number" min="0" required />
+        </div>
+        <div class="form-field">
+          <label for="form-precio">Precio (millones USD) *</label>
+          <input id="form-precio" type="number" min="0" step="0.1" required />
+        </div>
+        <div class="form-field">
+          <label for="form-precio-hora">Costo por hora (USD) *</label>
+          <input id="form-precio-hora" type="number" min="0" step="10" required />
+        </div>
+
+        <div class="form-field">
+          <label for="form-velocidad">Velocidad crucero (km/h)</label>
+          <input id="form-velocidad" type="number" min="0" placeholder="Opcional" />
+        </div>
+        <div class="form-field">
+          <label for="form-techo">Techo de vuelo (m)</label>
+          <input id="form-techo" type="number" min="0" placeholder="Opcional" />
+        </div>
+        <div class="form-field">
+          <label for="form-anio">Año de servicio</label>
+          <input id="form-anio" type="number" min="1903" max="2100" placeholder="Opcional" />
+        </div>
+        <div class="form-field">
+          <label for="form-pais">País / Región</label>
+          <input id="form-pais" type="text" placeholder="Opcional" />
+        </div>
+
+        <div class="form-field span-2">
+          <label for="form-notas">Notas técnicas</label>
+          <textarea id="form-notas" rows="2" placeholder="Descripción breve (sin saltos de línea)"></textarea>
+        </div>
+
+        <div class="form-actions span-2">
+          <button type="button" class="btn btn-ghost" data-close-modal="editor-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-aircraft">Guardar en aviones.txt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOOLTIP FLOTANTE PARA GRÁFICAS -->
+  <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+  <!-- NOTIFICACIONES -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
