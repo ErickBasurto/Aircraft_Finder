@@ -380,12 +380,53 @@ mod tests {
     }
 
     #[test]
-    fn loads_real_aviones_txt_with_91_records() {
+    fn loads_real_aviones_txt_with_160_records_and_preserves_originals() {
         let content = include_str!("../aviones.txt");
         let list = parse_aircraft_text(content).expect("aviones.txt debe parsear sin errores");
-        assert_eq!(list.len(), 91);
+        assert_eq!(list.len(), 160);
+        assert_eq!(list.iter().filter(|a| a.capacidad == 0).count(), 37);
+
+        let unique_names: std::collections::HashSet<&str> =
+            list.iter().map(|a| a.nombre.as_str()).collect();
+        assert_eq!(unique_names.len(), 160);
+
+        // Originales preservados
         assert!(list.iter().any(|a| a.nombre == "Blohm & Voss BV 141" && a.ala == "Asimetrica"));
         assert!(list.iter().any(|a| a.nombre == "MQ-9 Reaper" && a.capacidad == 0));
+        assert!(list.iter().any(|a| a.nombre == "Airbus A350" && a.alcance == 15000));
+        assert!(list.iter().any(|a| a.nombre == "Concorde" && a.ala == "Delta"));
+        assert!(list.iter().any(|a| a.nombre == "Boeing X-47B" && a.capacidad == 0));
+
+        // Nuevos drones y aeronaves iconicas
+        assert!(list
+            .iter()
+            .any(|a| a.nombre == "Northrop Grumman RQ-4 Global Hawk" && a.capacidad == 0));
+        assert!(list.iter().any(|a| a.nombre == "Baykar Bayraktar TB2" && a.capacidad == 0));
+        assert!(list.iter().any(|a| a.nombre == "Airbus Zephyr S" && a.motor == "Electrico"));
+        assert!(list.iter().any(|a| a.nombre == "DJI FlyCart 30" && a.capacidad == 0));
+        assert!(list.iter().any(|a| a.nombre == "Airbus A380" && a.capacidad == 555));
+        assert!(list.iter().any(|a| a.nombre == "Dassault Rafale" && a.ala == "Delta"));
+    }
+
+    #[test]
+    fn serializes_9_columns_when_no_extended_fields_and_14_when_extended() {
+        let classic_line = "Cessna 172,4,1280,1.0,Privado,Helice,600,Fija,Servicio\n";
+        let classic = parse_aircraft_text(classic_line).unwrap();
+        let classic_out = serialize_aircraft_list(&classic);
+        assert_eq!(
+            classic_out,
+            "Cessna 172,4,1280,1.0,Privado,Helice,600.0,Fija,Servicio\n"
+        );
+        assert_eq!(classic_out.trim().split(',').count(), 9);
+
+        let ext_line = "Concorde,100,7250,200.0,Comercial,Reactivo,25000,Delta,Descontinuado,2179,18300,1976,Francia / Reino Unido,Supersonico\n";
+        let ext = parse_aircraft_text(ext_line).unwrap();
+        let ext_out = serialize_aircraft_list(&ext);
+        assert_eq!(
+            ext_out,
+            "Concorde,100,7250,200.0,Comercial,Reactivo,25000.0,Delta,Descontinuado,2179,18300,1976,Francia / Reino Unido,Supersonico\n"
+        );
+        assert_eq!(ext_out.trim().split(',').count(), 14);
     }
 
     #[test]

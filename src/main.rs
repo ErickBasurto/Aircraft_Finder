@@ -102,6 +102,7 @@ fn main() {
     };
 
     let total = db.aircraft.len();
+    let drones = db.aircraft.iter().filter(|a| a.capacidad == 0).count();
     let server = match RunningServer::bind(opts.port, db) {
         Ok(srv) => srv,
         Err(err) => {
@@ -116,7 +117,7 @@ fn main() {
     println!("  Aircraft Finder {version}  —  Centro de Control Aeronáutico");
     println!("============================================================");
     println!("  Base de datos : {}", db_path.display());
-    println!("  Aeronaves     : {total} registros cargados");
+    println!("  Aeronaves     : {total} registros cargados ({drones} drones / UAV)");
     println!("  Servidor local: {url}");
     println!("  Cierre        : Ctrl+C en consola o botón 'Cerrar App'");
     println!("============================================================");

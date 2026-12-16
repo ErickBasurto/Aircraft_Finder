@@ -134,10 +134,12 @@ fn handle_request(
                 }
             };
             let _ = guard.reload_if_changed();
+            let drones_count = guard.aircraft.iter().filter(|a| a.capacidad == 0).count();
             let meta = AppMeta {
                 version: display_version(),
                 db_path: guard.path.display().to_string(),
                 total_aircraft: guard.aircraft.len(),
+                drones_count,
                 last_modified_unix: guard.last_modified_unix(),
                 port,
             };
@@ -363,14 +365,23 @@ mod tests {
             "GET /api/health HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n",
         );
         assert!(health.contains("200 OK"));
-        assert!(health.contains("v2.0.0"));
+        assert!(health.contains("v2.1.0"));
+
+        let meta = http_exchange(
+            port,
+            "GET /api/meta HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n",
+        );
+        assert!(meta.contains("200 OK"));
+        assert!(meta.contains("\"totalAircraft\":160"));
+        assert!(meta.contains("\"dronesCount\":37"));
 
         let list = http_exchange(
             port,
             "GET /api/aircraft HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n",
         );
-        assert!(list.contains("\"total\":91"));
+        assert!(list.contains("\"total\":160"));
         assert!(list.contains("Airbus A350"));
+        assert!(list.contains("Northrop Grumman RQ-4 Global Hawk"));
 
         let payload = r#"{"nombre":"Prueba Jet","capacidad":8,"alcance":3500,"precio":12.5,"tipo":"Privado","motor":"Reactivo","precioHora":3200,"ala":"Fija","categoria":"Servicio","velocidadCrucero":820,"techoVuelo":13000,"anio":2025,"pais":"Mexico","notas":"Registro de prueba"}"#;
         let post_req = format!(

@@ -19,7 +19,7 @@
         <div class="brand-text">
           <div class="brand-title-row">
             <span class="brand-title">Aircraft Finder</span>
-            <span class="version-badge" id="app-version-badge">v2.0.0</span>
+            <span class="version-badge" id="app-version-badge">v2.1.0</span>
           </div>
           <span class="brand-subtitle">Sistema de Inteligencia y Telemetría Aeronáutica</span>
         </div>
@@ -27,6 +27,7 @@
 
       <nav class="main-nav" aria-label="Vistas principales">
         <button class="nav-tab active" data-view="explore">Explorar Flota</button>
+        <button class="nav-tab" data-view="mission">Planificador de Misión</button>
         <button class="nav-tab" data-view="compare">
           Comparador
           <span class="nav-pill" id="compare-count-pill">0</span>
@@ -65,18 +66,25 @@
             </div>
 
             <div class="filter-block">
-              <label for="search-input">Búsqueda instantánea <kbd>/</kbd></label>
-              <input id="search-input" type="search" placeholder="Nombre, país, notas o categoría..." autocomplete="off" />
+              <label for="search-input">Búsqueda inteligente <kbd>/</kbd></label>
+              <input id="search-input" type="search" placeholder="Nombre, país, dron, furtivo, notas..." autocomplete="off" />
             </div>
 
             <div class="filter-block">
               <span class="filter-label">Accesos rápidos</span>
               <div class="preset-chips" id="preset-chips">
-                <button class="chip" data-preset="drones">Drones (0 pax)</button>
+                <button class="chip" data-preset="favorites">★ Favoritos <span class="chip-count" id="fav-count-pill">0</span></button>
                 <button class="chip" data-preset="supersonic">Supersónicos</button>
                 <button class="chip" data-preset="longrange">Largo alcance (&ge;10k km)</button>
-                <button class="chip" data-preset="budget">Bajo costo/h (&le;$3,000)</button>
+                <button class="chip" data-preset="stealth">Furtivos / Stealth</button>
+                <button class="chip" data-preset="electric">Eléctricos / Solares</button>
+                <button class="chip" data-preset="budget">Bajo costo/h (&le;$3k)</button>
               </div>
+            </div>
+
+            <div class="filter-block">
+              <span class="filter-label">Tripulación / Operación</span>
+              <div class="segmented-group" id="filter-crew"></div>
             </div>
 
             <div class="filter-block">
@@ -137,15 +145,18 @@
                   <span>Ordenar por</span>
                   <select id="sort-select">
                     <option value="nombre-asc">Nombre (A → Z)</option>
+                    <option value="favorites-first">Favoritos primero</option>
                     <option value="alcance-desc">Alcance (Mayor a menor)</option>
                     <option value="alcance-asc">Alcance (Menor a mayor)</option>
                     <option value="velocidad-desc">Velocidad crucero (Mayor a menor)</option>
                     <option value="techo-desc">Techo de vuelo (Mayor a menor)</option>
+                    <option value="endurance-desc">Autonomía (Mayor a menor)</option>
                     <option value="capacidad-desc">Capacidad (Mayor a menor)</option>
                     <option value="precio-asc">Precio (Menor a mayor)</option>
                     <option value="precio-desc">Precio (Mayor a menor)</option>
                     <option value="hora-asc">Costo/hora (Menor a mayor)</option>
                     <option value="hora-desc">Costo/hora (Mayor a menor)</option>
+                    <option value="cost-km-asc">Eficiencia ($ / 1,000 km)</option>
                     <option value="anio-desc">Año (Más reciente)</option>
                   </select>
                 </label>
@@ -157,12 +168,114 @@
               </div>
             </div>
 
+            <div id="active-filters-bar" class="active-filters-bar hidden"></div>
             <div id="aircraft-results" class="aircraft-grid"></div>
           </div>
         </div>
       </section>
 
-      <!-- VISTA 2: COMPARADOR LADO A LADO -->
+      <!-- VISTA 2: PLANIFICADOR DE MISIÓN Y RUTAS -->
+      <section id="view-mission" class="view">
+        <div class="panel-card">
+          <div class="mission-header">
+            <div>
+              <h2>Simulador y Planificador de Rutas y Misiones</h2>
+              <p class="muted">Evalúa viabilidad real por alcance, escalas técnicas, reserva de combustible, tiempo de vuelo, loiter UAV y costo total estimado.</p>
+            </div>
+            <div class="preset-chips" id="mission-presets">
+              <button class="chip" data-mission-preset="mex-mad">MEX → MAD</button>
+              <button class="chip" data-mission-preset="jfk-lhr">JFK → LHR</button>
+              <button class="chip" data-mission-preset="lax-nrt">LAX → NRT</button>
+              <button class="chip" data-mission-preset="mex-jfk">MEX → JFK</button>
+              <button class="chip" data-mission-preset="sin-jfk">SIN → JFK</button>
+              <button class="chip" data-mission-preset="cdg-dxb">CDG → DXB</button>
+              <button class="chip" data-mission-preset="uav-patrol">Patrulla UAV 2,500 km</button>
+              <button class="chip" data-mission-preset="uav-hale">Reconocimiento HALE 10,000 km</button>
+            </div>
+          </div>
+
+          <div class="mission-config-grid">
+            <div class="filter-block">
+              <label for="mission-origin">Aeropuerto origen</label>
+              <select id="mission-origin"></select>
+            </div>
+            <div class="mission-swap-wrap">
+              <button type="button" class="btn btn-ghost" id="btn-swap-airports" title="Intercambiar origen y destino">⇄</button>
+            </div>
+            <div class="filter-block">
+              <label for="mission-dest">Aeropuerto destino</label>
+              <select id="mission-dest"></select>
+            </div>
+            <div class="filter-block">
+              <label for="mission-distance">Distancia (<span id="mission-distance-unit">km</span>)</label>
+              <input id="mission-distance" type="number" min="10" step="10" value="9070" />
+            </div>
+            <div class="filter-block">
+              <label for="mission-mode">Modo de operación</label>
+              <select id="mission-mode">
+                <option value="pax">Pasajeros / Transporte</option>
+                <option value="uav">Misión UAV / Dron (0 pax)</option>
+              </select>
+            </div>
+            <div class="filter-block" id="mission-pax-wrap">
+              <label for="mission-pax">Pasajeros requeridos</label>
+              <input id="mission-pax" type="number" min="1" max="600" value="150" />
+            </div>
+            <div class="filter-block">
+              <label for="mission-trip">Trayecto</label>
+              <select id="mission-trip">
+                <option value="oneway">Solo ida</option>
+                <option value="roundtrip">Ida y vuelta</option>
+              </select>
+            </div>
+            <div class="filter-block">
+              <label for="mission-reserve">Reserva de seguridad (%)</label>
+              <input id="mission-reserve" type="number" min="0" max="40" step="1" value="15" />
+            </div>
+            <div class="filter-block">
+              <label for="mission-tipo">Categoría</label>
+              <select id="mission-tipo">
+                <option value="Cualquiera">Cualquiera</option>
+                <option value="Comercial">Comercial</option>
+                <option value="Privado">Privado</option>
+                <option value="Militar">Militar</option>
+              </select>
+            </div>
+            <div class="filter-block">
+              <label for="mission-budget">Presupuesto máx. (USD)</label>
+              <input id="mission-budget" type="number" min="0" step="1000" placeholder="Sin límite" />
+            </div>
+          </div>
+
+          <div class="mission-toggles">
+            <label class="check-pill"><input type="checkbox" id="mission-service-only" checked /> Solo aeronaves en servicio</label>
+            <label class="check-pill"><input type="checkbox" id="mission-direct-only" /> Solo vuelos directos (0 escalas)</label>
+            <label class="check-pill"><input type="checkbox" id="mission-fav-only" /> Solo ★ favoritos</label>
+          </div>
+        </div>
+
+        <div id="mission-route-banner" class="panel-card mission-banner"></div>
+
+        <div class="results-toolbar">
+          <div class="results-summary" id="mission-results-summary">Calculando candidatos...</div>
+          <div class="toolbar-controls">
+            <label class="inline-select">
+              <span>Ordenar candidatos</span>
+              <select id="mission-sort">
+                <option value="score">Idoneidad de misión</option>
+                <option value="cost">Menor costo total</option>
+                <option value="time">Menor tiempo total</option>
+                <option value="pax-cost">Menor costo por pasajero</option>
+                <option value="margin">Mayor margen / loiter</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="mission-results" class="mission-results-grid"></div>
+      </section>
+
+      <!-- VISTA 3: COMPARADOR LADO A LADO -->
       <section id="view-compare" class="view">
         <div class="panel-card compare-header-card">
           <div>
@@ -175,6 +288,9 @@
             <button class="chip" data-duel="fighters">Cazas 5ª Gen</button>
             <button class="chip" data-duel="supersonic">Supersónicos</button>
             <button class="chip" data-duel="bizjets">Jets Ejecutivos</button>
+            <button class="chip" data-duel="uav-strategic">Drones Estratégicos</button>
+            <button class="chip" data-duel="uav-stealth">Drones Furtivos</button>
+            <button class="chip" id="btn-compare-favorites">★ Comparar favoritos</button>
             <button class="btn btn-ghost" id="btn-clear-compare">Limpiar</button>
           </div>
         </div>
@@ -190,12 +306,12 @@
         <div id="compare-content" class="compare-content"></div>
       </section>
 
-      <!-- VISTA 3: ANALÍTICA Y GRÁFICAS -->
+      <!-- VISTA 4: ANALÍTICA Y GRÁFICAS -->
       <section id="view-analytics" class="view">
         <div class="panel-card analytics-toolbar">
           <div>
             <h2>Analítica Comparativa de Flota</h2>
-            <p class="muted">Visualiza rankings, correlaciones de desempeño y distribución estructural de la base de datos.</p>
+            <p class="muted">Visualiza rankings, correlaciones de desempeño y distribución interactiva de la base de datos.</p>
           </div>
           <div class="analytics-scope">
             <button class="unit-btn active" data-scope="all">Toda la flota</button>
@@ -212,10 +328,16 @@
                   <option value="alcance">Alcance máximo</option>
                   <option value="velocidadCrucero">Velocidad de crucero</option>
                   <option value="techoVuelo">Techo de vuelo</option>
+                  <option value="enduranceH">Autonomía estimada (h)</option>
                   <option value="capacidad">Capacidad de pasajeros</option>
                   <option value="precio">Precio de adquisición (M USD)</option>
                   <option value="precioHora">Costo operativo por hora (USD)</option>
+                  <option value="costPer1000Km">Costo por 1,000 km (USD)</option>
                   <option value="costoPorPaxHora">Costo por pasajero-hora</option>
+                </select>
+                <select id="ranking-order">
+                  <option value="desc">Mayor a menor</option>
+                  <option value="asc">Menor a mayor</option>
                 </select>
                 <select id="ranking-limit">
                   <option value="10">Top 10</option>
@@ -253,6 +375,12 @@
                 </label>
               </div>
             </div>
+            <div class="preset-chips scatter-presets" id="scatter-presets">
+              <button class="chip" data-sx="alcance" data-sy="velocidadCrucero">Alcance vs Crucero</button>
+              <button class="chip" data-sx="precio" data-sy="precioHora">Precio vs Costo/h</button>
+              <button class="chip" data-sx="anio" data-sy="velocidadCrucero">Año vs Velocidad</button>
+              <button class="chip" data-sx="alcance" data-sy="techoVuelo">Alcance vs Techo</button>
+            </div>
             <div id="scatter-chart" class="chart-canvas"></div>
           </div>
         </div>
@@ -260,7 +388,7 @@
         <div class="distribution-grid" id="distribution-charts"></div>
       </section>
 
-      <!-- VISTA 4: BASE DE DATOS (aviones.txt) -->
+      <!-- VISTA 5: BASE DE DATOS (aviones.txt) -->
       <section id="view-database" class="view">
         <div class="panel-card db-header-card">
           <div>
@@ -268,6 +396,7 @@
             <p class="muted" id="db-path-label">Archivo externo editable en la raíz del proyecto</p>
           </div>
           <div class="db-actions">
+            <button class="btn btn-ghost" id="btn-export-favs">★ Exportar favoritos CSV</button>
             <button class="btn btn-ghost" id="btn-export-csv">Exportar CSV filtrado</button>
             <button class="btn btn-ghost" id="btn-refresh-raw">↻ Leer archivo</button>
             <button class="btn btn-primary" id="btn-db-new">+ Agregar aeronave</button>
@@ -328,7 +457,7 @@
 
     <footer class="app-footer">
       <div>
-        <strong>Aircraft Finder</strong> <span id="footer-version">v2.0.0</span> · Base externa <code>aviones.txt</code>
+        <strong>Aircraft Finder</strong> <span id="footer-version">v2.1.0</span> · Base externa <code>aviones.txt</code>
       </div>
       <div class="footer-credits">
         Autor: <strong>Erick Basurto Valdivieso</strong> (Coautor v1: Pablo Torres) · Construido con <strong>Google Antigravity (v2.10.0)</strong> impulsado por <strong>Gemini 4 Neon</strong>
@@ -383,6 +512,7 @@
             <option value="Turbofan">Turbofan</option>
             <option value="Reactivo">Reactivo</option>
             <option value="Helice">Helice</option>
+            <option value="Electrico">Electrico</option>
           </select>
         </div>
         <div class="form-field">
@@ -413,7 +543,7 @@
         </div>
         <div class="form-field">
           <label for="form-precio">Precio (millones USD) *</label>
-          <input id="form-precio" type="number" min="0" step="0.1" required />
+          <input id="form-precio" type="number" min="0" step="0.01" required />
         </div>
         <div class="form-field">
           <label for="form-precio-hora">Costo por hora (USD) *</label>

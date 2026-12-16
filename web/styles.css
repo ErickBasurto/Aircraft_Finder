@@ -1098,11 +1098,296 @@ textarea:focus {
   display: none !important;
 }
 
+/* FAVORITES, UAV BADGES & ACTIVE FILTERS (v2.1.0) */
+.chip-count {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.18);
+  color: var(--amber);
+  font-size: 0.68rem;
+}
+
+.fav-btn {
+  appearance: none;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 0.92rem;
+  line-height: 1;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.fav-btn:hover {
+  color: var(--amber);
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+.fav-btn.is-fav {
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.card-right-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.aircraft-card.is-favorite {
+  box-shadow: inset 0 1px 0 rgba(245, 158, 11, 0.35);
+}
+
+.aircraft-card.is-uav .silhouette-box {
+  background: rgba(167, 139, 250, 0.12);
+  color: var(--violet);
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+.tag-uav {
+  color: #e9d5ff;
+  background: rgba(167, 139, 250, 0.14);
+  border-color: rgba(167, 139, 250, 0.42);
+  font-weight: 600;
+}
+
+.tag-electric {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.36);
+}
+
+.active-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  padding: 9px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.active-filter-pill {
+  appearance: none;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: var(--cyan-soft);
+  color: #bae6fd;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.active-filter-pill:hover {
+  background: rgba(56, 189, 248, 0.25);
+}
+
+/* MISSION PLANNER */
+.mission-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.mission-config-grid {
+  display: grid;
+  grid-template-columns: 1.4fr auto 1.4fr 1fr 1.2fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.mission-swap-wrap {
+  display: flex;
+  align-items: flex-end;
+}
+
+.mission-swap-wrap .btn {
+  height: 36px;
+  padding: 0 12px;
+}
+
+.mission-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.check-pill input {
+  accent-color: var(--cyan);
+}
+
+.mission-banner {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.mission-route-svg {
+  width: 100%;
+  background: rgba(7, 11, 18, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.mission-banner-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.mission-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+  gap: 14px;
+}
+
+.mission-card {
+  background: linear-gradient(180deg, rgba(19, 29, 46, 0.88), rgba(13, 20, 32, 0.96));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.mission-card.is-highlighted {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+}
+
+.mission-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.mission-rank-pill {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cyan);
+  background: var(--cyan-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+.feasibility-badge {
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.feasibility-direct {
+  background: var(--emerald-soft);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.feasibility-stops {
+  background: var(--amber-soft);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.score-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.score-bar-row .bar-track {
+  flex: 1;
+}
+
+.compare-radar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.compare-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.scatter-presets {
+  margin-bottom: 8px;
+}
+
+.dist-row.clickable {
+  cursor: pointer;
+  padding: 4px 6px;
+  margin: 0 -6px 6px;
+  border-radius: 8px;
+  transition: background 0.14s ease;
+}
+
+.dist-row.clickable:hover {
+  background: rgba(56, 189, 248, 0.08);
+}
+
 @media (max-width: 1120px) {
   .explore-layout,
   .analytics-grid,
-  .compare-visuals {
+  .compare-visuals,
+  .mission-banner {
     grid-template-columns: 1fr;
+  }
+
+  .mission-config-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mission-swap-wrap {
+    display: none;
   }
 
   .filters-panel {
@@ -1111,7 +1396,8 @@ textarea:focus {
 }
 
 @media (max-width: 680px) {
-  .form-grid {
+  .form-grid,
+  .mission-config-grid {
     grid-template-columns: 1fr;
   }
   .span-2 {

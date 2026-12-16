@@ -1,9 +1,9 @@
 [package]
 name = "aircraft_finder"
-version = "2.0.0"
+version = "2.1.0"
 edition = "2021"
 authors = ["Erick Basurto Valdivieso"]
-description = "Aircraft Finder v2.0.0: buscador, comparador y analizador aeronáutico nativo en Rust con interfaz web oscura."
+description = "Aircraft Finder v2.1.0: buscador, comparador, simulador de misiones y analizador aeronáutico nativo en Rust con interfaz web oscura."
 
 [[bin]]
 name = "AircraftFinder"

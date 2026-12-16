@@ -106,6 +106,8 @@ pub struct AppMeta {
     pub db_path: String,
     #[serde(rename = "totalAircraft")]
     pub total_aircraft: usize,
+    #[serde(rename = "dronesCount")]
+    pub drones_count: usize,
     #[serde(rename = "lastModifiedUnix")]
     pub last_modified_unix: Option<u64>,
     pub port: u16,
